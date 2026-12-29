@@ -1,9 +1,7 @@
-import time
-
 from ntcore import NetworkTableInstance
 from picamera2 import Picamera2
 from robotpy_apriltag import AprilTagDetector, AprilTagPoseEstimator
-from wpimath.geometry import Pose3d
+from wpimath.geometry import Pose3d, Rotation3d, Translation3d
 
 inst = NetworkTableInstance.getDefault()
 inst.startServer()
@@ -34,6 +32,18 @@ detector_config.quadDecimate = 2.0
 detector.setConfig(detector_config)
 estimator = AprilTagPoseEstimator(config)
 
-frame = picam2.capture_array()
-print(f"Frame shape: {frame.shape}\nFrame type: {frame.dtype}")
-time.sleep(30)
+try:
+    while True:
+        frame = picam2.capture_array()
+        gray = frame[:480, :]
+        detections = detector.detect(gray)
+        tag_poses = []
+        for detection in detections:
+            if detection.getDecisionMargin() < 35:
+                continue
+            transform = estimator.estimate(detection)
+            t = transform.translation()
+            tag_poses.append(Pose3d(Translation3d(t.Z(), -t.X(), -t.Y()), Rotation3d()))
+        tag_poses_pub.set(tag_poses)
+finally:
+    picam2.stop()
