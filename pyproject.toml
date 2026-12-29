@@ -8,8 +8,9 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "ntcore>=0.1.7",
+    "pyntcore>=2026.2.2",
     "robotpy-apriltag>=2026.2.2",
+    "robotpy-wpimath>=2026.2.2",
 ]
 
 [project.scripts]
