@@ -1,0 +1,23 @@
+[project]
+name = "vision-experiments"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Renie Joshi", email = "177680549+reniejoshi@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+vision-experiments = "vision_experiments:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.basedpyright]
+ignore = []
+# Silence missing imports only for Linux/RPi-specific packages
+reportMissingImports = "warning"
+typeCheckingMode = "standard"
